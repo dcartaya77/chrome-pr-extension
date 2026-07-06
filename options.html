@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración - GitHub PR Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .options-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      font-size: 16px;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-description {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--bg-tertiary);
+      margin-top: 12px;
+    }
+
+    .status-indicator.connected {
+      background: rgba(63, 185, 80, 0.1);
+      color: var(--accent-green);
+    }
+
+    .status-indicator.disconnected {
+      background: rgba(248, 81, 73, 0.1);
+      color: var(--accent-red);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 24px 0;
+    }
+
+    .info-box {
+      background: rgba(88, 166, 255, 0.1);
+      border: 1px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .info-box p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="options-container">
+    <h1 class="page-title">⚙️ Configuración</h1>
+    <p class="page-subtitle">GitHub PR Dashboard</p>
+
+    <!-- Estado de Conexión -->
+    <div class="card">
+      <h2 class="card-title">
+        🔗 Estado de Conexión
+      </h2>
+      <p class="card-description">
+        Esta extensión funciona automáticamente usando tu sesión activa de GitHub. No necesitas configurar ningún token.
+      </p>
+      <button class="btn btn-primary" id="btnCheckStatus">
+        Verificar Conexión
+      </button>
+      <div id="connectionStatus"></div>
+
+      <div class="info-box">
+        <p>
+          💡 <strong>Tip:</strong> Asegúrate de estar logueado en github.com para que la extensión pueda acceder a tus Pull Requests.
+        </p>
+      </div>
+    </div>
+
+    <!-- Filtro de Organización -->
+    <div class="card">
+      <h2 class="card-title">
+        🏢 Filtro de Organización (Opcional)
+      </h2>
+      <p class="card-description">
+        Si trabajas principalmente en una organización específica, puedes filtrar los PRs solo de esa organización. Deja vacío para ver PRs de todas las fuentes.
+      </p>
+      
+      <div class="form-group">
+        <label class="form-label" for="orgInput">
+          Nombre de la Organización
+        </label>
+        <input 
+          type="text" 
+          class="form-input" 
+          id="orgInput" 
+          placeholder="Ejemplo: Argus-Enterprise"
+        >
+      </div>
+      
+      <button class="btn btn-primary" id="btnSaveOrg">
+        💾 Guardar Configuración
+      </button>
+      <button class="btn" id="btnClearOrg">
+        🗑️ Limpiar Filtro
+      </button>
+      
+      <div id="orgStatus"></div>
+
+      <div class="info-box" style="margin-top: 16px;">
+        <p>
+          <strong>Nota:</strong> Esta configuración filtrará los PRs para mostrar solo los de la organización especificada. Es útil si tienes muchos PRs de diferentes fuentes.
+        </p>
+      </div>
+    </div>
+
+    <!-- Información de la Extensión -->
+    <div class="card">
+      <h2 class="card-title">
+        📊 Estadísticas
+      </h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statMyPRs">-</div>
+          <div class="stat-label">Mis PRs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statReviewPRs">-</div>
+          <div class="stat-label">Para Revisar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statLastUpdate">-</div>
+          <div class="stat-label">Última actualización</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Información -->
+    <div class="card">
+      <h2 class="card-title">
+        ℹ️ Acerca de
+      </h2>
+      <p class="card-description">
+        <strong>Versión:</strong> <span id="version">1.0.0</span><br>
+        <strong>Desarrollado por:</strong> PR Dashboard Team<br>
+        <strong>Licencia:</strong> MIT
+      </p>
+      
+      <div class="divider"></div>
+
+      <h3 class="card-title" style="font-size: 16px;">
+        🚀 ¿Interesado en la versión Pro?
+      </h3>
+      <p class="card-description">
+        Obtén acceso a funciones avanzadas como GitHub Enterprise, filtros de bots, métricas de equipo y más.
+      </p>
+      <button class="btn btn-premium" id="btnLearnMore">
+        Conocer más sobre Pro
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; color: var(--text-secondary); font-size: 12px; margin-top: 40px;">
+      <p>
+        Made with ❤️ for developers<br>
+        <a href="https://github.com" style="color: var(--accent-blue);" target="_blank">GitHub</a> •
+        <a href="#" style="color: var(--accent-blue);" id="linkPrivacy">Privacidad</a> •
+        <a href="#" style="color: var(--accent-blue);" id="linkSupport">Soporte</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

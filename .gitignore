@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+npm-debug.log*
+
+# Archivos de desarrollo
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Build
+dist/
+build/
+
+# Archivos temporales
+*.tmp
+temp/
+
+# Datos sensibles (no subir)
+secrets.json
+.env
+
+# Chrome específico
+*.crx
+*.pem

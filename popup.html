@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub PR Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1>
+      <svg class="logo" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+      PR Dashboard
+    </h1>
+    <div class="header-actions">
+      <button class="btn btn-premium" id="btnPremium">
+        ⭐ Activar Pro
+      </button>
+      <button class="btn" id="btnRefresh">🔄 Actualizar</button>
+      <button class="btn" id="btnDebug" title="Ejecutar diagnóstico">🔧 Debug</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container" id="mainContainer">
+    
+    <!-- Login Notice -->
+    <div class="login-notice hidden" id="loginNotice">
+      <h2>🔐 Inicia sesión en GitHub</h2>
+      <p>Por favor, inicia sesión en github.com para activar tu dashboard de Pull Requests.</p>
+      <button class="btn btn-primary" id="btnOpenGitHub">Abrir GitHub</button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading" id="loadingState">
+      <div class="spinner"></div>
+      <p>Cargando tus Pull Requests...</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="hidden" id="mainContent">
+      
+      <!-- Mis PRs Abiertos -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">
+            📝 Mis PRs Abiertos
+            <span class="badge" id="myPrsCount">0</span>
+          </h2>
+        </div>
+        <div id="myPrsList">
+          <!-- PR Cards will be inserted here -->
+        </div>
+        <div class="empty-state hidden" id="myPrsEmpty">
+          <div class="empty-state-icon">📭</div>
+          <p>No tienes Pull Requests abiertos</p>
+        </div>
+      </section>
+
+      <!-- PRs Asignados para Revisión -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">
+            👀 Asignados para Revisión
+            <span class="badge" id="reviewPrsCount">0</span>
+          </h2>
+        </div>
+        <div id="reviewPrsList">
+          <!-- PR Cards will be inserted here -->
+        </div>
+        <div class="empty-state hidden" id="reviewPrsEmpty">
+          <div class="empty-state-icon">✅</div>
+          <p>No tienes PRs pendientes de revisión</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Premium Modal (Fake Door Test) -->
+  <div class="modal" id="premiumModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-icon">⭐</div>
+        <h2 class="modal-title">GitHub PR Dashboard Pro</h2>
+        <p class="modal-subtitle">
+          Funciones avanzadas para equipos y entornos corporativos.
+        </p>
+      </div>
+
+      <div class="modal-body">
+        <div class="price">
+          $4 <small>USD/mes</small>
+        </div>
+
+        <ul class="features">
+          <li>🏢 GitHub Enterprise</li>
+          <li>🤖 Filtros avanzados</li>
+          <li>📊 Métricas de equipo</li>
+          <li>⚡ Notificaciones en tiempo real</li>
+          <li>🎨 Personalización avanzada</li>
+          <li>🔔 Alertas de PRs críticos</li>
+        </ul>
+
+        <div id="successMessage" class="success-message hidden">
+          🎉 ¡Gracias! Te contactaremos con tu 50% de descuento
+        </div>
+
+        <form id="premiumForm" class="mt-4">
+          <div class="form-group">
+            <label class="form-label" for="emailInput">
+              💌 Obtén 50% de descuento
+            </label>
+            <input 
+              type="email" 
+              class="form-input" 
+              id="emailInput" 
+              placeholder="tu@email.com"
+              required
+            >
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn" id="btnCloseModal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitEmail">
+              🚀 Notificarme
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="github-scraper.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
